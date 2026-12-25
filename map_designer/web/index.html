@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LED World Map Designer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ Map ============ -->
+  <section class="stage">
+    <div class="stage-head">
+      <h1>LED World Map Designer</h1>
+      <div class="chips">
+        <span class="chip"><b id="dotCount">–</b> dots</span>
+        <span class="chip"><b id="gridSize">–</b> grid</span>
+      </div>
+    </div>
+    <div class="map-area" id="mapArea">
+      <canvas id="backgroundCanvas"></canvas>
+      <canvas id="dotsCanvas"></canvas>
+      <canvas id="topCanvas"></canvas>
+      <div class="overlay">
+        <div class="spinner"></div>
+        <div class="msg" id="loadingText"></div>
+        <div class="sub" id="loadingNote"></div>
+      </div>
+      <div class="tip" id="tip" hidden></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </section>
+
+  <!-- ============ Controls ============ -->
+  <aside class="panel">
+    <div class="panel-scroll">
+
+      <div class="card">
+        <h2>View</h2>
+        <div class="row">
+          <label for="showGrid">Grid</label>
+          <span class="switch"><input type="checkbox" id="showGrid" checked autocomplete="off"><span class="track"></span></span>
+        </div>
+        <div class="row">
+          <label class="minor" for="lineWidth">Grid line thickness</label>
+          <span class="slider">
+            <input type="range" id="lineWidth" min="0.25" max="5" step="0.25">
+            <output id="lineWidthText"></output>
+          </span>
+        </div>
+        <div class="row">
+          <label for="showDots">Dots</label>
+          <span class="switch"><input type="checkbox" id="showDots" checked autocomplete="off"><span class="track"></span></span>
+        </div>
+        <div class="row">
+          <label for="showMap">Reference map</label>
+          <span class="switch"><input type="checkbox" id="showMap" checked autocomplete="off"><span class="track"></span></span>
+        </div>
+        <div class="row">
+          <label for="showBounds">Crop bounds</label>
+          <span class="switch"><input type="checkbox" id="showBounds" checked autocomplete="off"><span class="track"></span></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Grid size</h2>
+        <div class="grid2">
+          <div class="field">
+            <label for="width">Map width</label>
+            <div class="unit-wrap"><input type="number" id="width" min="1" step="1"><span class="unit">cols</span></div>
+          </div>
+          <div class="field">
+            <label for="height">Map height</label>
+            <div class="unit-wrap"><input type="number" id="height" min="1" step="1"><span class="unit">rows</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Geographic bounds</h2>
+        <div class="grid2">
+          <div class="field"><label for="minLat">Min lat</label><input type="number" id="minLat" step="any"></div>
+          <div class="field"><label for="maxLat">Max lat</label><input type="number" id="maxLat" step="any"></div>
+          <div class="field"><label for="minLon">Min lon</label><input type="number" id="minLon" step="any"></div>
+          <div class="field"><label for="maxLon">Max lon</label><input type="number" id="maxLon" step="any"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Dots</h2>
+        <div class="field">
+          <label for="thresholdNumber">Land cell threshold</label>
+          <div class="threshold">
+            <input type="range" id="thresholdSlider" min="0" max="1" step="0.01" aria-label="Land cell threshold">
+            <input type="number" id="thresholdNumber" min="0" max="1" step="any">
+          </div>
+        </div>
+        <div class="size-rows" id="sizeRows"></div>
+        <button type="button" class="add-btn" id="addSize">+ Add dot size</button>
+      </div>
+
+    </div>
+
+    <div class="card actions">
+      <div class="status" id="status"></div>
+      <button type="button" class="btn primary" id="redraw"><span class="dot"></span>Redraw Map</button>
+      <div class="btn-row">
+        <button type="button" class="btn" id="save">Save PNG</button>
+        <button type="button" class="btn" id="reset">Reset defaults</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- One row in the list of dot sizes; app.js fills it in -->
+<template id="sizeRowTemplate">
+  <div class="size-row">
+    <span class="preview"></span>
+    <input type="number" min="0" step="any">
+    <span class="range"><b></b> land</span>
+    <span class="count" title="Dots drawn at this size"><b>–</b> dots</span>
+    <button type="button" class="icon-btn" title="Remove this size" aria-label="Remove this size">×</button>
+  </div>
+</template>
+</body>
+</html>

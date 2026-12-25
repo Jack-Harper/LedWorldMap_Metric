@@ -1,0 +1,23 @@
+# PlatformIO build output
+firmware/.pio/
+.pio/
+.vscode/
+
+# Your passwords - copy firmware/LedWorldMap/secrets.example.h to secrets.h
+firmware/LedWorldMap/secrets.h
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Local scratch files and screenshots
+_scratch/
+.cache/
+
+# Personal data: YouTube Studio exports and the map data made from it
+tools/youtube_data/
+firmware/LedWorldMap/src/data/viewers_data.h
