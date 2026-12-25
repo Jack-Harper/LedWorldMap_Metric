@@ -2,7 +2,9 @@
 
 ![The LED world map lit up on a living room wall at night](docs/led_world_map.jpg)
 
-An LED world map that shows live data like weather, earthquakes, and day and night. It runs on an ESP32, which hosts a local web UI for controlling and updating it.
+An LED world map that shows live data like weather, earthquakes, and day and night. It runs on an ESP32, which hosts a local web UI to control it.
+
+**Full build video:** https://youtu.be/pz1UZhrNR8U
 
 ## Modules
 
@@ -13,11 +15,10 @@ An LED world map that shows live data like weather, earthquakes, and day and nig
 | **Weather** | Live weather: clear, cloudy, fog, rain, snow and storms |
 | **Air Quality** | Live air quality around the world |
 | **Earthquakes** | Recent earthquakes |
-| **Population** | Where the world's people live |
+| **Population** | Population density around the world |
+| **Draw** | Paint the map yourself and display custom data |
+| **Animations / Solid Color** | 19 effects, such as Rainbow, Aurora, Fire and Fireworks, or a single color of your choice |
 | **YouTube Viewers** *(optional)* | Where your YouTube views come from. Needs your own data: see [`make_viewers_data.py`](tools/make_viewers_data.py). |
-| **Draw** | A picture you paint yourself |
-| **Animations** | 19 effects, such as Rainbow, Aurora, Fire and Fireworks |
-| **Solid Color** | One color everywhere |
 
 ## Hardware
 
@@ -30,11 +31,16 @@ An LED world map that shows live data like weather, earthquakes, and day and nig
 | [18 AWG Wire](https://link.amazon/B0gG8AlhM) | Power and data connections |
 | [Wago Connectors](https://link.amazon/B087Ux9bl) | Join wires without soldering |
 
-*These are affiliate links. As an Amazon Associate I earn from qualifying purchases.*
+*The links above are affiliate links. As an Amazon Associate, I may earn a commission from qualifying purchases made through them, at no extra cost to you, which helps support my work and future projects. Thank you!*
 
+- Connect the power inlet's live, neutral and ground to **L**, **N** and **⏚** on the power supply. This is mains voltage, so unplug it before touching the wiring.
 - Connect the LED strip's data line to **GPIO 16** (labelled RX2 on many boards). To use another pin, change `LED_PIN` in `firmware/LedWorldMap/config.h`.
 - Feed 5 V into the LED strip at several points along the chain.
-- Connect the power supply's ground to the ESP32's GND.
+- Connect the power supply's **-V** (5 V ground) to the ESP32's GND and the LED strip's GND.
+
+| The back of the map | ESP32 and wiring |
+|---|---|
+| <img src="docs/back.jpg" alt="The back of the map: 14 rows of LEDs in white holders, the power supply and the ESP32" width="400"> | <img src="docs/wiring_closeup.jpg" alt="The ESP32, the Wago connectors and the wires between the lit LED rows" width="400"> |
 
 ## Quick start
 
@@ -125,7 +131,11 @@ docs/                        images for this README
 - The firmware was written with help from [Claude](https://claude.ai).
 - Animations are inspired by [WLED](https://github.com/wled/WLED)'s effects.
 - Libraries: [FastLED](https://github.com/FastLED/FastLED) (colors and effects), [NeoPixelBus](https://github.com/Makuna/NeoPixelBus) (LED output), [ArduinoJson](https://arduinojson.org).
-- Data: [Open-Meteo](https://open-meteo.com) (weather and air quality), [CAMS](https://atmosphere.copernicus.eu) (Copernicus Atmosphere Monitoring Service, air quality data), [USGS Earthquake Hazards Program](https://earthquake.usgs.gov) (earthquakes), [Natural Earth](https://www.naturalearthdata.com) (population, public domain; regenerate with `tools/make_population_data.py`).
+- Data:
+  - [Open-Meteo](https://open-meteo.com): weather and air quality
+  - [CAMS](https://atmosphere.copernicus.eu) (Copernicus Atmosphere Monitoring Service): air quality
+  - [USGS Earthquake Hazards Program](https://earthquake.usgs.gov): earthquakes
+  - [Natural Earth](https://www.naturalearthdata.com): population (public domain)
 
 ## License
 
