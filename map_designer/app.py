@@ -41,9 +41,15 @@ MAX_LAT = 83.5
 # A cell gets a dot if at least this share of it is land (0 to 1).
 LAND_THRESHOLD = 0.17
 
-# Dot sizes from least to most land. Add or remove sizes to get more or fewer
-# steps. The number is the dot's area, so 60 is twice the area of 30.
-DOT_SIZES = [15, 35, 65]
+# The LED strip the grid is laid out on. 30 LEDs per metre makes one cell
+# (one LED pitch) 1000 / 30 = 33.33 mm wide; 60 LEDs per metre, 16.67 mm.
+# You can switch between the two on the page too.
+LEDS_PER_METER = 30
+
+# Dot diameters, in millimetres, from least to most land. Add or remove sizes
+# for more or fewer steps. A dot that just fills a cell has the LED pitch as
+# its diameter.
+DOT_DIAMETERS_MM = [10, 15, 20]
 
 # ==========================
 # WEB SERVER
@@ -66,7 +72,8 @@ def starting_values():
         'width': GRID_COLUMNS, 'height': GRID_ROWS,
         'minLat': MIN_LAT, 'maxLat': MAX_LAT,
         'minLon': MIN_LON, 'maxLon': MAX_LON,
-        'threshold': LAND_THRESHOLD, 'dotSizes': DOT_SIZES,
+        'threshold': LAND_THRESHOLD, 'dotSizes': DOT_DIAMETERS_MM,
+        'ledsPerMeter': LEDS_PER_METER,
     }
 
 
