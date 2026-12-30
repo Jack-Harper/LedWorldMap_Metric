@@ -6,7 +6,8 @@
 //   bounds         the lat/lon bounds the map was made with
 //   layout         where the grid sits on the canvas (see fitGrid)
 //   threshold      least share of land that gets a dot
-//   dotSizes       from least to most land
+//   dotSizes       dot diameters in mm, from least to most land
+//   cellPitchMm    distance between two LEDs, in mm (scales the dots)
 //   gridLineWidth  in pixels
 //   show           {grid, dots, map, bounds}: what is switched on
 
@@ -22,9 +23,6 @@ const COLORS = {
 };
 const LAND_OPACITY = 0.55;
 const FONT = '-apple-system, "Segoe UI", sans-serif';
-
-// A dot of size 161 (12.7 squared) is exactly as wide as a cell.
-const FULL_CELL_DIAMETER = 12.7;
 
 // Space around the grid, in pixels. Row and column numbers go top and left.
 const MARGIN = { left: 34, top: 24, right: 14, bottom: 14 };
@@ -135,9 +133,10 @@ function drawGridNumbers(ctx, { map, layout }) {
 
 // -------------------------------------------------------------------- dots
 
-// A dot's diameter as a share of the cell. Sizes are areas, hence the root.
-export function dotDiameter(size) {
-  return Math.sqrt(size) / FULL_CELL_DIAMETER;
+// A dot's diameter as a share of the cell: its size in millimetres divided
+// by the LED pitch (the distance between two cells), also in millimetres.
+export function dotDiameter(sizeMm, cellPitchMm) {
+  return sizeMm / cellPitchMm;
 }
 
 // The range between the threshold and 100% land is split evenly between the
@@ -149,14 +148,14 @@ function sizeIndex(land, { threshold, dotSizes }) {
 
 // Returns how many dots of each size were drawn.
 export function drawDots(ctx, view) {
-  const { map, layout, threshold, dotSizes } = view;
+  const { map, layout, threshold, dotSizes, cellPitchMm } = view;
   const counts = dotSizes.map(() => 0);
   const paths = dotSizes.map(() => new Path2D());
 
   map.land.forEach((cells, row) => cells.forEach((land, column) => {
     if (land < threshold) return;
     const index = sizeIndex(land, view);
-    const radius = dotDiameter(dotSizes[index]) / 2 * layout.cell;
+    const radius = dotDiameter(dotSizes[index], cellPitchMm) / 2 * layout.cell;
     const x = layout.x + (column + 0.5) * layout.cell;
     const y = layout.y + (row + 0.5) * layout.cell;
     paths[index].moveTo(x + radius, y);
