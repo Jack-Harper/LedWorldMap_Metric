@@ -76,6 +76,13 @@
             <div class="unit-wrap"><input type="number" id="height" min="1" step="1"><span class="unit">rows</span></div>
           </div>
         </div>
+        <div class="field">
+          <label for="ledDensity">LED strip</label>
+          <select id="ledDensity">
+            <option value="30">30 LEDs/m · 33.3 mm pitch</option>
+            <option value="60">60 LEDs/m · 16.7 mm pitch</option>
+          </select>
+        </div>
       </div>
 
       <div class="card">
@@ -119,6 +126,7 @@
   <div class="size-row">
     <span class="preview"></span>
     <input type="number" min="0" step="any">
+    <span class="unit">mm</span>
     <span class="range"><b></b> land</span>
     <span class="count" title="Dots drawn at this size"><b>–</b> dots</span>
     <button type="button" class="icon-btn" title="Remove this size" aria-label="Remove this size">×</button>
