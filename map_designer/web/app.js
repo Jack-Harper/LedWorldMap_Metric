@@ -19,6 +19,7 @@ const view = {
   layout: null,
   threshold: defaults.threshold,
   dotSizes: [...defaults.dotSizes],
+  cellPitchMm: 1000 / defaults.ledsPerMeter,   // 30 LEDs/m: 33.33 mm, 60: 16.67
   gridLineWidth: DEFAULT_LINE_WIDTH,
   show: { grid: true, dots: true, map: true, bounds: true },
 };
@@ -135,6 +136,15 @@ function setGridLineWidth(width) {
 }
 $('lineWidth').addEventListener('input', event => setGridLineWidth(Number(event.target.value)));
 
+// ------------------------------------------------------- LED strip card
+// The cell pitch in mm follows from the strip's LED density.
+
+$('ledDensity').value = defaults.ledsPerMeter;
+$('ledDensity').addEventListener('change', event => {
+  view.cellPitchMm = 1000 / Number(event.target.value);
+  redrawDots();
+});
+
 // --------------------------------------------------------------- Dots card
 
 // The number typed in a box, or NaN if it's empty or not a number.
@@ -170,10 +180,10 @@ function buildSizeRows() {
     const row = $('sizeRowTemplate').content.firstElementChild.cloneNode(true);
     const input = row.querySelector('input');
     input.value = formatNumber(size);
-    input.setAttribute('aria-label', `Dot size ${index + 1}`);
+    input.setAttribute('aria-label', `Dot diameter ${index + 1} in mm`);
     input.addEventListener('input', () => {
       const newSize = readNumber(input);
-      const isValid = newSize > 0 && Number.isFinite(newSize);
+      const isValid = newSize > 0 && newSize <= view.cellPitchMm;
       markInvalid(input, !isValid);
       if (!isValid) return;
       view.dotSizes[index] = newSize;
@@ -199,14 +209,15 @@ function updateSizeRows(counts) {
     const from = view.threshold + step * index;
     row.querySelector('.range b').textContent = `${percent(from)}–${percent(from + step)}%`;
     row.querySelector('.count b').textContent = counts[index];
-    const diameter = dotDiameter(view.dotSizes[index]) * 28;
+    const diameter = dotDiameter(view.dotSizes[index], view.cellPitchMm) * 28;
     row.querySelector('.preview').style.setProperty(
       '--diameter', `${Math.min(28, Math.max(2, diameter))}px`);
   });
 }
 
 $('addSize').addEventListener('click', () => {
-  view.dotSizes.push(Math.round(view.dotSizes.at(-1) * 1.4));
+  view.dotSizes.push(Math.min(Math.round(view.cellPitchMm),
+                             Math.round(view.dotSizes.at(-1) * 1.4)));
   buildSizeRows();
 });
 
@@ -353,6 +364,8 @@ $('save').addEventListener('click', async () => {
 function resetToDefaults() {
   for (const field of FIELDS) $(field).value = formatNumber(defaults[field]);
   view.dotSizes = [...defaults.dotSizes];
+  $('ledDensity').value = defaults.ledsPerMeter;
+  view.cellPitchMm = 1000 / defaults.ledsPerMeter;
   buildSizeRows();
   setThreshold(defaults.threshold);
   setGridLineWidth(DEFAULT_LINE_WIDTH);
