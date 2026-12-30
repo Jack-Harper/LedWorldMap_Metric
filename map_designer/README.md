@@ -53,10 +53,10 @@ If something goes wrong:
 | Setting | What it does |
 |---|---|
 | **View** | Shows or hides the grid, the dots, the map behind them and the crop bounds. |
-| **Grid size** | Columns and rows, up to 250 each. Applied when you stop typing. |
+| **Grid size** | Columns and rows, up to 250 each, and the LED strip: 30 LEDs/m (33.3 mm cells) or 60 LEDs/m (16.7 mm cells). Applied when you stop typing. |
 | **Geographic bounds** | The part of the world to show. Press **Redraw Map** to apply. |
 | **Land cell threshold** | How much of a cell must be land to get a dot. `0.17` means 17%. |
-| **Dot sizes** | One row per size, from least to most land. Add or remove rows for more or fewer steps. |
+| **Dot sizes** | One row per size, from least to most land. Each size is a dot's diameter in millimetres; a dot as wide as a cell matches the LED pitch. Add or remove rows for more or fewer steps. |
 
 Point at a cell to see its column, row, share of land, latitude and longitude.
 
